@@ -2,44 +2,37 @@
 using namespace std;
 
 #define ll long long int 
-
-bool check(vector<ll>&v,int x,int h){
-    int s=0;
-    for(int i=0;i<v.size()-1;i++){
-        if(v[i+1]-v[i] >= x) s+=x;
-        else s+=(v[i+1]-v[i]);
+bool can(ll n, ll h, ll mid, vector<ll>&v){
+    ll s = mid;
+    for(ll i=0;i<n-1;i++){
+        s += min(mid,abs(v[i+1]-v[i]));
+        if(s >= h) return true;
     }
-    s+=x;
     return (s >= h);
-}
-                    
-ll bs(vector<ll>&v,int h){                  
-    ll l=1,r=INT_MAX;                            
-    while(l<r){                             
-        ll x = l + (r-l)/2 ;    
-        if(check(v,x,h))    
-            r=x;    
-        else     
-            l=x+1;    
-    }                    
-   return l;                    
+}               
+ll bs(ll n, ll h, vector<ll>&v){                  
+    ll l=0;
+    ll r=h;
+    while(l<r){
+        ll mid = l + (r - l)/2 ;
+        if(can(n,h,mid,v))
+            r=mid;
+        else
+            l=mid+1;
+    }
+    return l;
 }                    
-                    
-int main()
-{
-    ll t;cin >> t;
-    while(t--)
-    {
-        ll n,h;
-        cin >> n >> h;
-
-        vector<ll>v;
-        for(int i=0;i<n;i++){
-            ll y;cin >> y;
-            v.push_back(y);
-        }
-        ll ans = bs(v,h);
-
-        cout << ans << endl;
+void solve(){
+    ll n,k;
+    cin >> n >> k;
+    vector<ll>v(n);
+    for(ll i=0;i<n;i++) cin >> v[i];
+    cout << bs(n,k,v) << endl;
+}
+int main(){
+    ll t;
+    cin >> t;
+    while(t--){
+        solve();
     }
 }

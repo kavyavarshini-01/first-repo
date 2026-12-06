@@ -1,19 +1,36 @@
 #include <bits/stdc++.h>
 using namespace std;
- 
+
+#define ll long long int
+
+bool can(ll n, ll k, ll m){
+
+}
+
+ll bs(ll n, ll k){
+    ll l=0;
+    ll r=1e9;
+    while(l<r){
+        ll mid = l + (r - l)/2;
+        if(can(n,k,mid))
+            r=mid;
+        else
+            l=mid+1;
+    }
+    return l;
+}
+
+void solve(){
+    ll n,k;
+    cin >> n >> k;
+    cout << bs(n,k) << endl;
+}
+
 int main()
 {
-    int t;cin >> t;
-    while(t--)
-    {
-        int n;cin >> n;
- 
-        vector<int>v;
-        for(int i=0;i<n;i++){
-            int y;cin >> y;
-            v.push_back(y);
-        }
-        
-        
+    ll t;
+    cin >> t;
+    while(t--){
+        solve();
     }
 }
