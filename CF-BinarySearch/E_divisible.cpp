@@ -1,35 +1,34 @@
-#include <bits/stdc++.h>
+#include <bits/stdc++.h>//old
 using namespace std;
 
-#define ll long long int
+#define ll long long int 
 
-bool can(ll n, ll k, ll m){
-
+bool can(ll x, ll n, ll m){
+    return((x-(x/n)) <= m);
 }
-
-ll bs(ll n, ll k){
-    ll l=0;
-    ll r=1e9;
+                    
+ll bs(ll n, ll m){                  
+    ll l = 1;
+    ll r = 2*m;
     while(l<r){
-        ll mid = l + (r - l)/2;
-        if(can(n,k,mid))
+        ll mid = l + (r - l)/2 ;
+        if(!can(mid, n, m))
             r=mid;
         else
             l=mid+1;
     }
-    return l;
-}
+    return l-1;
+}   
 
 void solve(){
-    ll n,k;
-    cin >> n >> k;
-    cout << bs(n,k) << endl;
+    ll n,m;
+    cin >> n >> m;
+    cout << bs(n,m) << endl;
 }
-
+                    
 int main()
 {
-    ll t;
-    cin >> t;
+    ll t;cin >> t;
     while(t--){
         solve();
     }
