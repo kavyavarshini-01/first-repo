@@ -17,13 +17,17 @@ ll bs(ll n, ll m){
         else
             l=mid+1;
     }
-    return l-1;
+    return l - 1;
 }   
 
 void solve(){
     ll n,m;
     cin >> n >> m;
-    cout << bs(n,m) << endl;
+    ll ans = bs(n,m);
+    if(ans%n != 0)
+        cout << ans << endl;
+    else
+        cout << ans-1 << endl;
 }
                     
 int main()
