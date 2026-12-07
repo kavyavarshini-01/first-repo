@@ -3,25 +3,23 @@ using namespace std;
  
 #define ll long long int
 
-int can(int n, int k){
-    ll x = (n-k+1)*(n-k+2);
-    return x/2;
+ll can(ll n, ll k){
+    return ((n-k+1)*(n-k+2))/2;
 }
 
 void solve(){
-    int n,k,q;
+    ll n,k,q;
     cin >> n >> k >> q;
 
-    vector<int>v(n);
-    for(int i=0;i<n;i++) cin >> v[i];
+    vector<ll>v(n);
+    for(ll i=0;i<n;i++) cin >> v[i];
     
-    int j;
+    ll j;
     ll sum = 0;
-    for(int i=0;i<n;i++){
+    for(ll i=0;i<n;i++){
         j=i;
         while(j<n && v[j] <= q) j++;
-        j--;
-        sum+=can(j-i,k);
+        sum+=can(j-i+1,k);
         while(j<n && v[j] > q) j++;
         i=j;
     }
