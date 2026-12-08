@@ -15,14 +15,16 @@ void solve(){
     for(ll i=0;i<n;i++) cin >> v[i];
     
     ll j;
+    ll len=0;
     ll sum = 0;
     for(ll i=0;i<n;i++){
         j=i;
-        while(j<n && v[j] <= q) j++;
-        sum+=can(j-i+1,k);
-        while(j<n && v[j] > q) j++;
+        while(j<n && v[j] <= q){ len++, j++;}
+        sum+=can(len,k);
+        while(j<n && v[j] > q){len = 0; j++;}
         i=j;
     }
+    if(len < n) sum+=can(len,k);
     cout << sum << endl;
 }
  
