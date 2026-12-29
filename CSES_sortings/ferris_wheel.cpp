@@ -6,23 +6,21 @@ void solve() {
     ll n,x;
     cin >> n >> x;
     vector<ll>v(n);
-    map<ll,ll>m;
-    for(ll i=0;i<n;i++) {
-        cin >> v[i];
-        m[v[i]]++;
-    }
-    
+    for(int i=0;i<n;i++) cin >> v[i];
+    sort(v.begin(),v.end());
     ll ans = 0;
-    for(ll i=0;i<n;i++) {
-        ll k = x-v[i];
-        if(m[k] > 0 && m[v[i]] > 0) {
+    ll l=0,r=n-1;
+    while(l<=r) {
+        if(v[l]+v[r] <= x) {
             ans++;
-            m[v[i]]--;
-            m[k]--;
+            l++,r--;
+        }
+        else {
+            ans++;
+            r--;
         }
     }
-    cout << (n-(ans*2))+ans << endl;
-    
+    cout << ans << endl;
 }
 
 int main() {
