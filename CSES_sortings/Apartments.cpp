@@ -16,6 +16,7 @@ void solve() {
         cin >> b[i];
     }
     sort(a.begin(),a.end());
+    sort(b.begin(),b.end());
     int ans = 0;
     for(int i=0;i<m;i++) {
         int l = b[i]-k;

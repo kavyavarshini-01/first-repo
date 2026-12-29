@@ -11,10 +11,11 @@ void solve() {
         cin >> v[i];
         m[v[i]]++;
     }
+    
     ll ans = 0;
     for(ll i=0;i<n;i++) {
         ll k = x-v[i];
-        if(m[k] > 0) {
+        if(m[k] > 0 && m[v[i]] > 0) {
             ans++;
             m[v[i]]--;
             m[k]--;
