@@ -1,34 +1,29 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-#define ll long long int
+#define intl long long int
 void solve() {
-    int n,m,k;
+    intl n,m,k;
     cin >> n >> m >> k;
-    vector<int>a(n);
-    vector<int>b(m);
-    map<int,int>mp;
-    for(int i=0;i<n;i++) {
-        cin >> a[i];
-        mp[a[i]]++;
-    }
-    for(int i=0;i<m;i++) {
-        cin >> b[i];
+    vector<intl>a(n),b(m);
+    for(int i=0;i<n;i++) cin >> a[i];
+    for(int i=0;i<m;i++) cin >> b[i];
+    multiset<intl>s;
+    intl count = 0;
+    for(auto x:b) {
+        s.insert(x);
     }
     sort(a.begin(),a.end());
-    sort(b.begin(),b.end());
-    int ans = 0;
-    for(int i=0;i<m;i++) {
-        int l = b[i]-k;
-        int r = b[i]+k;
-        auto it = lower_bound(a.begin(),a.end(),l);
-        int j = *it;
-        if(j <= r && j >= l && mp[j] > 0) {
-            mp[j]--;
-            ans++;
+    for(int i=0;i<n;i++) {
+        intl l = a[i]-k;
+        intl r = a[i]+k;
+        auto it = s.lower_bound(l);
+        if(it != s.end() && *it <= r) {
+            count++;
+            s.erase(it);
         }
     }
-    cout << ans << endl;
+    cout << count << endl;
 }
 
 int main() {
