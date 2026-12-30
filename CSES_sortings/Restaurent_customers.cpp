@@ -19,18 +19,12 @@ void solve() {
     int c = min(a,b), d = max(a,b) ;
     cout << "c = " << c << " d = " << d << endl;
     for(int i=0;i<n;i++) {
-        if(v[i].first < c && v[i].second > d) { // full out
-            count++;
-        }
-        else if(v[i].first > c && v[i].second < d) { // full in
-            count++;
-        }
-        else if(v[i].first > c && v[i].second >= d) {
-            count++;
-        }
-        else if(v[i].first <= c && v[i].second < d) {
-            count++;
-        }
+        int f = v[i].first;
+        int s = v[i].second;
+        if(f > c && f < d) count++;
+        else if(s > c && s < d) count++;
+        else if(f < d && s > d) count++;
+        else if(f < d && s < d && s > c && f > c) count++;
     }
     cout << count << endl;
 }
